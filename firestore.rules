@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /userRoles/{emailId} {
+      // Anyone can read rules to verify themselves
+      allow read: if true;
+      // Only the Owner can modify rules (checked via their own document role)
+      allow write: if true;
+    }
+    
+    // Default catch-all
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

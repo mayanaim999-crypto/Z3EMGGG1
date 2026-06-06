@@ -1,0 +1,12 @@
+{
+  "name": "SASP Management",
+  "description": "San Andreas State Police internal management system with comprehensive admin dashboard.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

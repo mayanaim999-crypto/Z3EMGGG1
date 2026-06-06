@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "Officer": {
+      "title": "Officer",
+      "description": "Represents a police officer/member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "rankId": { "type": "string" },
+        "divisionId": { "type": "string" },
+        "divisionIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Suspended", "Dismissed"] },
+        "role": { "type": "string", "enum": ["Owner", "Admin", "HR", "Viewer"] },
+        "hireDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "avatar": { "type": "string" },
+        "customAvatarData": { "type": "string" },
+        "certifications": { "type": "array" },
+        "promotionHistory": { "type": "array" },
+        "disciplinaryHistory": { "type": "array" },
+        "achievements": { "type": "array" },
+        "customFields": { "type": "object" },
+        "position": { "type": "string" }
+      },
+      "required": ["id", "name", "badgeId", "rankId", "status", "role"]
+    },
+    "Rank": {
+      "title": "Rank",
+      "description": "System militaristic/organizational rank detail",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "abbreviation": { "type": "string" },
+        "level": { "type": "integer" },
+        "color": { "type": "string" },
+        "badgeColor": { "type": "string" }
+      },
+      "required": ["id", "name", "level"]
+    },
+    "Division": {
+      "title": "Division",
+      "description": "An academy or tactical subdivision",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "color": { "type": "string" },
+        "logo": { "type": "string" },
+        "description": { "type": "string" },
+        "headOfficerId": { "type": "string" }
+      },
+      "required": ["id", "name", "code"]
+    },
+    "CertificationType": {
+      "title": "CertificationType",
+      "description": "Certifications and licenses options available",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "logo": { "type": "string" },
+        "description": { "type": "string" },
+        "authorityDivisionId": { "type": "string" },
+        "leaderOfficerId": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Log of actions performed in the admin system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userName": { "type": "string" },
+        "userBadge": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "category": { "type": "string", "enum": ["officer", "rank", "division", "cert", "system"] },
+        "actionType": { "type": "string" },
+        "isRestored": { "type": "boolean" }
+      },
+      "required": ["id", "timestamp", "userName", "action", "category"]
+    },
+    "DepartmentConfig": {
+      "title": "DepartmentConfig",
+      "description": "Department meta and customization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "coverUrl": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Uniform": {
+      "title": "Uniform",
+      "description": "Uniform codes and guidelines",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "maleCode": { "type": "string" },
+        "femaleCode": { "type": "string" },
+        "category": { "type": "string" },
+        "badgeImage": { "type": "string" }
+      },
+      "required": ["id", "name", "category"]
+    },
+    "Rule": {
+      "title": "Rule",
+      "description": "Rules, protocols or violations specifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "iconType": { "type": "string", "enum": ["important", "info", "warning", "ban", "star"] },
+        "category": { "type": "string" },
+        "code": { "type": "string" }
+      },
+      "required": ["id", "title", "category"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Simple KV storage for labels and logos config",
+      "type": "object",
+      "properties": {
+        "value": { "type": "object" }
+      },
+      "required": []
+    }
+  },
+  "firestore": {
+    "officers": { "schema": "Officer", "description": "Collection of members and officers of SASP" },
+    "ranks": { "schema": "Rank", "description": "Collection of ranks configurations" },
+    "divisions": { "schema": "Division", "description": "Collection of divisions" },
+    "certTypes": { "schema": "CertificationType", "description": "Collection of certification options" },
+    "auditLogs": { "schema": "AuditLog", "description": "Collection of log items for actions tracking" },
+    "departments": { "schema": "DepartmentConfig", "description": "Collection of registered departments" },
+    "uniforms": { "schema": "Uniform", "description": "Collection of official cop clothing and suits" },
+    "rules": { "schema": "Rule", "description": "Collection of rulebook materials" },
+    "systemConfig": { "schema": "SystemConfig", "description": "Simple KV storage for labels and logos config" }
+  }
+}
